@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Invoice Extractor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>PDF Invoice Extractor</h1>
+            <p>Upload an invoice to extract structured data using AI.</p>
+        </header>
+
+        <div class="card">
+            <div class="upload-area" id="dropZone">
+                <p id="fileName" class="placeholder-text">Click or Drag & Drop PDF/Image</p>
+                <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" hidden>
+            </div>
+            
+            <button id="extractBtn" class="action-btn">
+                <span>Extract Data</span>
+                <div class="loader hidden"></div>
+            </button>
+        </div>
+
+        <section id="resultsSection" class="results-section hidden">
+            <div class="results-card">
+               <div class="results-actions">
+                    <h2>Derived Data</h2>
+                    <button id="downloadBtn" class="outline-btn">Download CSV</button>
+               </div>
+               
+               <div class="summary-stats">
+                   <div class="stat-box">
+                       <label>Invoice #</label>
+                       <span id="resInvoiceNum">-</span>
+                   </div>
+                   <div class="stat-box">
+                       <label>Date</label>
+                       <span id="resDate">-</span>
+                   </div>
+                   <div class="stat-box">
+                       <label>Vendor</label>
+                       <span id="resVendor">-</span>
+                   </div>
+                   <div class="stat-box">
+                       <label>Total</label>
+                       <span id="resTotal">-</span>
+                   </div>
+               </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Description</th>
+                                <th>Qty</th>
+                                <th>Rate</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
